@@ -96,12 +96,12 @@
   --grad: linear-gradient(135deg, #00d2ff, #3a7bd5);
   --grad-mint: linear-gradient(135deg, #00f0b0, #00d2ff);
   --focus: #00f0b0;
-  --header-bg: rgba(11, 14, 29, 0.86);
+  --header-bg: rgba(11, 14, 29, 0.97);
   --stripe-a-bg: #ffffff;
   --stripe-a-text: #3a7bd5;
   --stripe-b-bg: #3a7bd5;
   --stripe-b-text: #ffffff;
-  --glow-opacity: 0.2;
+  --glow-opacity: 0.32;
   --shadow: 0 1.5rem 3rem rgba(0, 0, 0, 0.45);
 }
 
@@ -121,12 +121,12 @@
   --grad: linear-gradient(135deg, #0069a8, #2a52be);
   --grad-mint: linear-gradient(135deg, #007a66, #0069a8);
   --focus: #044aff;
-  --header-bg: rgba(245, 244, 239, 0.9);
+  --header-bg: rgba(245, 244, 239, 0.97);
   --stripe-a-bg: #0b0e1d;
   --stripe-a-text: #ffffff;
   --stripe-b-bg: #3a7bd5;
   --stripe-b-text: #0b0e1d;
-  --glow-opacity: 0.14;
+  --glow-opacity: 0.22;
   --shadow: 0 1.5rem 3rem rgba(11, 14, 29, 0.16);
 }
 
@@ -492,16 +492,14 @@ html:not(.js) .a11y {
   border-bottom: 1px solid var(--line);
 }
 
-/* Le flou est sur un pseudo-élément : sur l'en-tête lui-même, il casserait
-   le positionnement du menu mobile (position: fixed) */
+/* Fond sur un pseudo-élément, sans flou : un backdrop-filter recalculé
+   à chaque image pendant le défilement rendait la page saccadée */
 .site-header::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   background: var(--header-bg);
-  -webkit-backdrop-filter: blur(14px);
-  backdrop-filter: blur(14px);
 }
 
 .site-header__inner {
@@ -906,10 +904,10 @@ html:not(.js) .burger {
   width: min(36rem, 90vw);
   aspect-ratio: 1;
   border-radius: 50%;
-  background: var(--grad);
+  background: radial-gradient(closest-side, #00d2ff, rgba(58, 123, 213, 0.5) 45%, transparent);
   opacity: var(--glow-opacity);
-  filter: blur(90px);
   pointer-events: none;
+  will-change: transform;
 }
 
 .hero .container {
@@ -1019,13 +1017,21 @@ html:not(.js) .burger {
   aspect-ratio: 16 / 9;
   overflow: hidden;
   border-radius: var(--radius);
-  background:
-    radial-gradient(circle at 20% 30%, rgba(0, 210, 255, 0.55), transparent 45%),
-    radial-gradient(circle at 80% 70%, rgba(252, 148, 224, 0.45), transparent 45%),
-    linear-gradient(135deg, #10163a, #1d2a6b);
+  background: linear-gradient(135deg, #10163a, #1d2a6b);
   color: #ffffff;
   text-decoration: none;
   isolation: isolate;
+}
+
+.showreel__poster::before {
+  content: "";
+  position: absolute;
+  inset: -25%;
+  z-index: -1;
+  background:
+    radial-gradient(circle at 30% 38%, rgba(0, 210, 255, 0.55), transparent 32%),
+    radial-gradient(circle at 70% 62%, rgba(252, 148, 224, 0.45), transparent 32%);
+  will-change: transform;
 }
 
 .showreel__shape {
@@ -1060,6 +1066,7 @@ html:not(.js) .burger {
 }
 
 .showreel__play {
+  position: relative;
   display: grid;
   place-items: center;
   width: clamp(4rem, 3rem + 5vw, 7rem);
@@ -1075,6 +1082,15 @@ html:not(.js) .burger {
   border-style: solid;
   border-width: 0.9rem 0 0.9rem 1.5rem;
   border-color: transparent transparent transparent #0b0e1d;
+}
+
+.showreel__play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.7);
+  opacity: 0;
 }
 
 .showreel__poster:hover .showreel__play {
@@ -1382,6 +1398,7 @@ html:not(.js) .burger {
 
 .stripe__track {
   display: inline-flex;
+  will-change: transform;
   animation: marquee 32s linear infinite;
 }
 
@@ -2050,6 +2067,11 @@ html.a11y-contrast {
   --glow-opacity: 0;
 }
 
+html.a11y-contrast .showreel__poster::before,
+html.a11y-contrast .showreel__poster::after {
+  display: none;
+}
+
 html.a11y-contrast .member__avatar,
 html.a11y-contrast .showreel__poster {
   background: #000000;
@@ -2175,8 +2197,7 @@ html.a11y-motion [data-marquee-toggle] {
   }
 
   /* Showreel vivant : dégradé qui se déplace, formes qui flottent, play qui pulse */
-  html:not(.a11y-motion) .showreel__poster {
-    background-size: 160% 160%, 160% 160%, 100% 100%;
+  html:not(.a11y-motion) .showreel__poster::before {
     animation: poster-pan 12s ease-in-out infinite alternate;
   }
 
@@ -2188,7 +2209,7 @@ html.a11y-motion [data-marquee-toggle] {
     animation: float-b 11s ease-in-out infinite alternate;
   }
 
-  html:not(.a11y-motion) .showreel__play {
+  html:not(.a11y-motion) .showreel__play::after {
     animation: pulse 2.4s ease-out infinite;
   }
 
@@ -2219,7 +2240,7 @@ html.a11y-motion [data-marquee-toggle] {
 }
 
 @keyframes poster-pan {
-  to { background-position: 100% 100%, 0% 0%, 0 0; }
+  to { transform: translate(12%, -10%) rotate(12deg); }
 }
 
 @keyframes float-a {
@@ -2231,6 +2252,6 @@ html.a11y-motion [data-marquee-toggle] {
 }
 
 @keyframes pulse {
-  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
-  100% { box-shadow: 0 0 0 1.75rem rgba(255, 255, 255, 0); }
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.6); }
 }
