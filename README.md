@@ -47,7 +47,7 @@ Vers 800 px de large, le logo passe par-dessus « L'agence » et le menu est cou
 - **Performance** : plus d'écran blanc d'introduction, vidéo chargée seulement au clic, polices WOFF2 hébergées avec le site et police de secours recalée (aucun décalage au chargement), 10 requêtes en tout.
 
 **Ajouts demandés :**
-- **Panneau d'accessibilité** (le bonhomme en bas à droite) : taille du texte (A, A+, A++), contraste renforcé, police très lisible (Atkinson Hyperlegible), texte espacé (WCAG 1.4.12), liens soulignés, arrêt des animations. Les choix sont gardés pour la visite suivante. La page reste accessible sans ce panneau : il sert au confort.
+- **Panneau d'accessibilité** (le bonhomme en bas à gauche) : taille du texte (A, A+, A++), contraste renforcé, police très lisible (Atkinson Hyperlegible), texte espacé (WCAG 1.4.12), liens soulignés, arrêt des animations. Les choix sont gardés pour la visite suivante. La page reste accessible sans ce panneau : il sert au confort.
 - **Thème clair / sombre** : le sombre est celui de noviris ; le clair garde les mêmes repères, avec des couleurs recalculées pour rester au-dessus de 4,5:1.
 - **Traduction français / anglais** : bouton FR / EN, toute la page est traduite sans rechargement, et `?lang=en` dans l'adresse ouvre directement la version anglaise. Le français est dans le HTML, l'anglais dans `js/i18n.js`.
 - **Rapport pour noviris** ([rapport.html](rapport.html)) : la liste des problèmes et des corrections, les captures avant / après et ma proposition, pour présenter le travail au chef d'entreprise.

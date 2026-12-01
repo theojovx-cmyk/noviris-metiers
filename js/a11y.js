@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Panneau d'accessibilité (le petit bonhomme en bas à droite).
+   Panneau d'accessibilité (le petit bonhomme en bas à gauche).
    Chaque option ajoute une classe sur <html> ; le CSS fait le reste.
    Les choix sont gardés pour la prochaine visite.
    ========================================================================== */

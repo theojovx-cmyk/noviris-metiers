@@ -1563,10 +1563,11 @@ html:not(.js) .burger {
   }
 }
 
-/* ---------- 15. Panneau d'accessibilité ---------- */
+/* ---------- 15. Panneau d'accessibilité ----------
+   En bas à gauche : en bas à droite, Netlify ajoute son badge par-dessus. */
 .a11y__toggle {
   position: fixed;
-  right: 1rem;
+  left: 1rem;
   bottom: 1rem;
   z-index: 70;
   display: grid;
@@ -1589,7 +1590,7 @@ html:not(.js) .burger {
 
 .a11y__panel {
   position: fixed;
-  right: 1rem;
+  left: 1rem;
   bottom: 5.25rem;
   z-index: 70;
   width: min(22rem, calc(100vw - 2rem));
