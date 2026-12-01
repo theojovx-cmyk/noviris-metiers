@@ -8,16 +8,16 @@
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
 
-# CSS et JS : cache d'une journée
+# CSS et JS : toujours revérifiés, pour ne jamais servir une ancienne version
 [[headers]]
   for = "/css/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/js/*"
   [headers.values]
-    Cache-Control = "public, max-age=86400"
+    Cache-Control = "public, max-age=0, must-revalidate"
 
 [[headers]]
   for = "/*"

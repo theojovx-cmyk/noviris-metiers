@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="dark" data-lang-lock>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Rapport d'amélioration de noviris.com | Projet d'étude de Theo Joly</title>
+  <meta name="description" content="Audit de la page d'accueil de noviris.com et détail des corrections apportées dans la nouvelle version : accessibilité, responsive, performance, contenu.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b0e1d">
+  <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/prefs.js"></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/a11y.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <aside class="study-banner" aria-label="Avertissement : projet d'étude">
+    <p>
+      <strong>Projet d'étude non officiel – réinterprétation pédagogique</strong>
+      <span>Rapport rédigé par Theo Joly, BUT MMI. Non affilié à noviris.</span>
+    </p>
+  </aside>
+
+  <header class="site-header report-header">
+    <div class="site-header__inner">
+      <a class="brand" href="index.html">noviris<span class="dot" aria-hidden="true">.</span></a>
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-theme-toggle aria-label="Passer au thème clair">
+          <span class="icon-sun" aria-hidden="true"></span>
+        </button>
+        <a class="button button--small" href="index.html">Voir la nouvelle version</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="report" tabindex="-1">
+    <div class="container">
+
+      <p class="eyebrow">Rapport d'amélioration · 1er décembre 2026</p>
+      <h1>Ce que j'ai amélioré sur noviris.com<span class="dot" aria-hidden="true">.</span></h1>
+      <p class="report__intro">
+        Je m'appelle Theo Joly, je suis en deuxième année de BUT MMI à l'IUT de la Guadeloupe et je cherche une alternance en communication numérique.
+        J'ai repris votre page d'accueil de A à Z : j'ai gardé votre identité (fond nuit, grosse typo italique, rose, menthe et dégradé bleu, bandeaux inclinés),
+        et j'ai corrigé tout ce qui était cassé, mal affiché ou difficile à utiliser. Cette page détaille chaque correction, avec des captures et des mesures.
+      </p>
+      <div class="report__actions">
+        <a class="button" href="index.html">Voir la nouvelle version</a>
+        <a class="button button--ghost" href="https://noviris.com">Voir le site actuel</a>
+      </div>
+
+      <!-- ===== Chiffres ===== -->
+      <section aria-labelledby="chiffres">
+        <h2 id="chiffres">En chiffres</h2>
+        <ul class="scores">
+          <li class="score">
+            <span class="score__label">Performance (mobile)</span>
+            <span class="score__values"><span class="score__before">36</span><span class="score__after">100</span></span>
+          </li>
+          <li class="score">
+            <span class="score__label">Accessibilité</span>
+            <span class="score__values"><span class="score__before">89</span><span class="score__after">100</span></span>
+          </li>
+          <li class="score">
+            <span class="score__label">Affichage du contenu principal</span>
+            <span class="score__values"><span class="score__before">8,0 s</span><span class="score__after">1,1 s</span></span>
+          </li>
+          <li class="score">
+            <span class="score__label">Poids de la page</span>
+            <span class="score__values"><span class="score__before">29,5 Mo</span><span class="score__after">288 Ko</span></span>
+          </li>
+        </ul>
+        <p class="section-intro report__source">
+          Mesures Lighthouse 13.6 en mobile (4G lente simulée). Avant : <a href="https://pagespeed.web.dev/analysis/https-noviris-com/xrl1lxwz2aadabfzofryc5?form_factor=mobile">rapport PageSpeed Insights de noviris.com</a>, 1er décembre 2026.
+          Après : <a href="docs/lighthouse/apres-mobile.html">rapport Lighthouse de la nouvelle version</a>. Le décalage de mise en page au chargement passe de 0,581 à 0.
+        </p>
+      </section>
+
+      <!-- ===== Corrections ===== -->
+      <section aria-labelledby="corrections">
+        <h2 id="corrections">Ce qui a été corrigé</h2>
+        <section class="table-wrap" tabindex="0" aria-label="Tableau des corrections (défilement horizontal sur mobile)">
+          <table class="fixes">
+            <caption>Problèmes relevés sur noviris.com le 1er décembre 2026, et la correction apportée dans la nouvelle version.</caption>
+            <thead>
+              <tr>
+                <th scope="col">Domaine</th>
+                <th scope="col">Sur le site actuel</th>
+                <th scope="col">Dans la nouvelle version</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><span class="badge">Clavier</span></th>
+                <td>Le menu « Métiers » de l'en-tête ne s'ouvre pas au clavier : c'est une simple zone cliquable, impossible à atteindre avec Tab.</td>
+                <td>Un vrai bouton qui annonce s'il est ouvert ou fermé. Le menu s'ouvre au clic, au clavier et au survol, et Échap le referme.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Clavier</span></th>
+                <td>Le bouton menu sur mobile n'est pas un bouton : il n'a pas de nom et on ne peut pas l'atteindre au clavier.</td>
+                <td>Un vrai bouton nommé « Ouvrir le menu » / « Fermer le menu », avec un menu plein écran.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Clavier</span></th>
+                <td>Aucun repère visuel quand on navigue avec Tab : on ne sait pas où on est.</td>
+                <td>Un contour menthe bien visible sur tous les éléments cliquables.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Lecteur d'écran</span></th>
+                <td>Accordéon des métiers : 16 flèches sont des liens sans nom (« lien » tout court), et chaque titre est un faux bouton qui contient un lien.</td>
+                <td>Un vrai bouton par métier, et un lien séparé et clair : « Voir le métier Web ».</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Lecteur d'écran</span></th>
+                <td>Le logo est un lien sans nom ; 26 images sur 29 n'ont pas de texte alternatif.</td>
+                <td>Le nom de l'agence en texte, et chaque élément décoratif est masqué aux lecteurs d'écran.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Lecteur d'écran</span></th>
+                <td>Le lien WhatsApp s'appelle « On fait quoi pour Vous On s'en Parle? » : on ne sait pas qu'il ouvre WhatsApp.</td>
+                <td>Deux boutons explicites : « Écrire sur WhatsApp » et « Formulaire de contact ».</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Lisibilité</span></th>
+                <td>Le texte du bas de page (gris sur fond nuit) a un contraste de 3,4:1, sous le minimum de 4,5:1.</td>
+                <td>Tous les textes dépassent 4,5:1, dans le thème sombre comme dans le thème clair.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Responsive</span></th>
+                <td>Vers 800 px de large (tablette), le logo passe par-dessus « L'agence », et « Métiers » et « Recrutement » sont coupés.</td>
+                <td>Sous 1 024 px, le bouton menu prend le relais : plus rien ne se chevauche, de 320 à 1 920 px.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Responsive</span></th>
+                <td>L'en-tête est transparent : au défilement, les titres passent sous le logo et se mélangent avec lui.</td>
+                <td>Un en-tête collant avec un fond légèrement flouté : le texte reste lisible.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Mobile</span></th>
+                <td>Les métiers font 1,5 écran de haut et rien n'indique qu'on peut les ouvrir ; la seule icône est une flèche qui mène ailleurs.</td>
+                <td>Une icône + qui devient ×, et toute la ligne est cliquable. La liste tient sur un écran.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Performance</span></th>
+                <td>Un écran blanc d'introduction s'affiche avant le contenu, qui n'arrive qu'au bout de 8 secondes sur mobile. La page pèse 29,5 Mo et la vidéo est préchargée alors qu'elle ne démarre qu'au clic.</td>
+                <td>Pas d'écran d'attente : le contenu s'affiche tout de suite. La vidéo ne se charge qu'au clic, et la page pèse 288 Ko.</td>
+              </tr>
+              <tr>
+                <th scope="row"><span class="badge">Contenu</span></th>
+                <td>Coquilles : « Ils ont mise sur nous », « Réferencement », « Directrice Administrive », « On s'en Parle? ». La liste des clients se termine par « GUYANE AUTO... ». La phrase sur la team apparaît deux fois.</td>
+                <td>Textes corrigés, typographie française respectée, liste des clients terminée proprement, phrase gardée une seule fois.</td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+      </section>
+
+      <!-- ===== Avant / après ===== -->
+      <section aria-labelledby="images">
+        <h2 id="images">Avant / après en images</h2>
+        <div class="compare">
+          <div class="compare__pair">
+            <h3>L'en-tête sur tablette (800 px)</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-menu-800px.jpg" alt="Site actuel à 800 px : le logo chevauche le lien L'agence, Métiers et Recrutement sont coupés." width="800" height="72" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>Le menu se chevauche.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-menu-800px.jpg" alt="Nouvelle version à 800 px : le nom, les boutons langue et thème, et le bouton menu, bien alignés." width="800" height="160" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Bouton menu, tout est lisible.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>Le menu Métiers</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-header-superpose.jpg" alt="Site actuel : au défilement, le logo se superpose au titre de la page." width="440" height="160" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>En-tête transparent, texte qui passe dessous ; le menu Métiers ne s'ouvre pas au clavier.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-menu-metiers.jpg" alt="Nouvelle version : menu Métiers ouvert avec les huit métiers, leur numéro et une courte description." width="1280" height="800" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Un menu qui présente les 8 métiers et mène directement au bon.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>L'accueil sur mobile</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-intro-blanche.jpg" alt="Site actuel : écran blanc d'introduction avec une lettre qui s'anime, avant tout contenu." width="440" height="550" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>Écran blanc d'introduction avant le contenu.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-mobile.jpg" alt="Nouvelle version sur mobile : le titre « Il y a 20 ans, nous avons fait un pari : le digital » s'affiche directement." width="562" height="1218" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Le message s'affiche tout de suite.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>Les métiers</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-mobile.jpg" alt="Site actuel sur mobile : titres des métiers centrés, une flèche sous chacun, aucune description visible." width="750" height="1534" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>On ne devine pas que ça s'ouvre.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-mobile-ouvert.jpg" alt="Nouvelle version sur mobile : le métier Référencement ouvert, avec sa phrase, trois exemples et un lien." width="562" height="1218" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Icône + / ×, contenu utile, lien clair.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>L'équipe</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-equipe.jpg" alt="Site actuel : une seule fiche de l'équipe à la fois, avec deux petites flèches. Photo floutée ici." width="440" height="550" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>Un membre à la fois (photo floutée ici).</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-equipe.jpg" alt="Nouvelle version : carrousel de l'équipe avec quatre cartes visibles, initiales, noms et postes." width="1280" height="1045" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Carrousel au doigt, à la souris et au clavier. Les photos sont remplacées par des initiales : je n'ai pas les droits sur les vraies.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>Clients et contact</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-contact.jpg" alt="Site actuel : On fait quoi pour Vous, icône WhatsApp, On s'en Parle?" width="440" height="300" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>Un seul lien, qui ne dit pas qu'il ouvre WhatsApp.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-contact.jpg" alt="Nouvelle version : On fait quoi pour vous ? On s'en parle ! avec deux boutons, WhatsApp et formulaire." width="1280" height="684" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Deux boutons clairs, même mise en scène.</figcaption>
+              </figure>
+            </div>
+          </div>
+
+          <div class="compare__pair">
+            <h3>Le bas de page</h3>
+            <div class="compare__figures">
+              <figure>
+                <img src="docs/captures/avant-footer-contraste.jpg" alt="Site actuel : mentions légales en gris foncé sur fond nuit, peu lisibles." width="440" height="100" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--before">Avant</span>Contraste 3,4:1.</figcaption>
+              </figure>
+              <figure>
+                <img src="docs/captures/apres-footer.jpg" alt="Nouvelle version : les deux agences, les réseaux et les mentions, bien lisibles." width="1280" height="466" loading="lazy">
+                <figcaption><span class="compare__tag compare__tag--after">Après</span>Téléphones cliquables, contraste au-dessus de 4,5:1.</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===== Ajouts ===== -->
+      <section aria-labelledby="ajouts">
+        <h2 id="ajouts">Ce que j'ai ajouté</h2>
+        <ul class="new-list">
+          <li><strong>Un menu Métiers repensé.</strong> Les 8 métiers avec une ligne de description, et chaque lien ouvre directement le bon métier dans la page.</li>
+          <li><strong>Un thème clair et un thème sombre.</strong> Le sombre reste celui de noviris ; le clair garde les mêmes repères. Le choix est gardé pour la visite suivante.</li>
+          <li><strong>Une version anglaise.</strong> Un bouton FR / EN traduit toute la page, sans la recharger. Utile pour parler aux clients de la Caraïbe anglophone.</li>
+          <li><strong>Un panneau d'accessibilité.</strong> Le bouton en bas à droite permet d'agrandir le texte, de renforcer le contraste, de passer à une police très lisible, d'espacer le texte, de souligner les liens et de couper les animations.</li>
+          <li><strong>Des liens qu'on peut partager.</strong> Une adresse comme <code>#web</code> ouvre directement le métier Web : pratique dans un mail ou une publicité.</li>
+          <li><strong>Des bandeaux avec bouton pause.</strong> Le texte qui défile peut être arrêté, et il démarre à l'arrêt si l'appareil demande moins d'animations.</li>
+          <li><strong>Une page qui marche sans JavaScript.</strong> Si un script ne se charge pas, tout le contenu reste lisible.</li>
+        </ul>
+      </section>
+
+      <!-- ===== Limites ===== -->
+      <section aria-labelledby="limites">
+        <h2 id="limites">Ce que je n'ai pas repris</h2>
+        <p class="proposal">
+          C'est un projet d'étude : je n'ai repris ni votre logo, ni vos photos, ni votre vidéo, ni votre code. Le nom est écrit en texte,
+          les photos de l'équipe sont remplacées par des initiales et la vidéo renvoie vers votre site. Tous les liens « Contact », « Recrutement »
+          et les pages métiers mènent vers le vrai noviris.com.
+        </p>
+      </section>
+
+      <!-- ===== Proposition ===== -->
+      <section aria-labelledby="proposition">
+        <h2 id="proposition">Ce que je proposerais à noviris</h2>
+        <div class="proposal">
+          <p>
+            Votre page Web promet des sites pensés pour la performance et l'accessibilité, et votre offre de référencement commence par un audit
+            qui vérifie justement ces deux points. Votre page d'accueil devrait être la première preuve de ces promesses.
+          </p>
+          <p>
+            Je proposerais d'avancer en trois temps. D'abord les corrections invisibles mais importantes : les boutons et liens sans nom, le focus
+            au clavier, le menu Métiers et le bouton menu mobile. Ensuite l'affichage : l'en-tête sur tablette, la vidéo chargée seulement au clic
+            et l'écran d'introduction supprimé, ce qui ferait passer le chargement mobile de 8 secondes à quelques fractions de seconde.
+            Enfin les ajouts : la version anglaise pour la Caraïbe anglophone, le thème clair et le panneau d'accessibilité.
+          </p>
+          <p>
+            C'est le genre de chantier, entre le web, le contenu et la stratégie, que j'aimerais mener chez vous en alternance.
+          </p>
+        </div>
+
+        <div class="signature">
+          <strong>Theo Joly</strong>
+          <span>BUT MMI 2 – Stratégie de communication numérique et design, IUT de la Guadeloupe</span>
+          <span>En recherche d'alternance</span>
+          <span><a href="mailto:theojo.vx@gmail.com">theojo.vx@gmail.com</a> · <a href="https://www.linkedin.com/in/th%C3%A9o-joly-033a55397/">LinkedIn</a> · <a href="https://theo-jolyportfolio.netlify.app/">Portfolio</a> · <a href="https://github.com/theojovx-cmyk/noviris-metiers">Code source</a></span>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer__bottom report__footer">
+      <p>Projet d'étude non officiel de Theo Joly, BUT MMI 2 – IUT de la Guadeloupe. <a href="index.html">Retour à la nouvelle version</a> · <a href="https://noviris.com">Site officiel de noviris</a></p>
+    </div>
+  </footer>
+
+  <!-- Options d'accessibilité (mêmes que sur la page d'accueil) -->
+  <div class="a11y" data-a11y>
+    <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="6.7" r="1.75" fill="currentColor"/>
+        <path d="M6.4 9.3 12 10.5l5.6-1.2M12 10.5v4m0 0-2.5 4.6M12 14.5l2.5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="visually-hidden">Options d'accessibilité</span>
+    </button>
+    <div class="a11y__panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-titre" data-a11y-panel hidden>
+      <div class="a11y__head">
+        <h2 class="a11y__title" id="a11y-titre">Accessibilité</h2>
+        <button class="a11y__close" type="button" data-a11y-close aria-label="Fermer les options"></button>
+      </div>
+      <div class="a11y__group" role="group" aria-labelledby="a11y-size">
+        <p class="a11y__label" id="a11y-size">Taille du texte</p>
+        <div class="segmented">
+          <button type="button" data-a11y-size="0" aria-pressed="true" aria-label="Taille normale">A</button>
+          <button type="button" data-a11y-size="1" aria-pressed="false" aria-label="Texte plus grand">A+</button>
+          <button type="button" data-a11y-size="2" aria-pressed="false" aria-label="Texte très grand">A++</button>
+        </div>
+      </div>
+      <ul class="a11y__options">
+        <li><button class="a11y__opt" type="button" data-a11y-opt="contrast" aria-pressed="false"><span>Contraste renforcé</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="font" aria-pressed="false"><span>Police très lisible</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="spacing" aria-pressed="false"><span>Texte plus espacé</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="links" aria-pressed="false"><span>Souligner les liens</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="motion" aria-pressed="false"><span>Arrêter les animations</span><span class="switch" aria-hidden="true"></span></button></li>
+      </ul>
+      <button class="a11y__reset" type="button" data-a11y-reset>Tout réinitialiser</button>
+      <p class="a11y__note">La page reste accessible sans ces réglages. Ils servent au confort de lecture et sont gardés pour votre prochaine visite.</p>
+    </div>
+  </div>
+</body>
+</html>

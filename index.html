@@ -1,244 +1,527 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" data-theme="dark">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Métiers – réinterprétation de la section de noviris | Projet d'étude</title>
-  <meta name="description" content="Projet d'étude non officiel : la section Métiers de noviris.com réintégrée en HTML, CSS et JavaScript natifs, accessible au clavier et pensée mobile d'abord.">
+  <title data-i18n="meta.title">noviris – refonte de la page d'accueil | Projet d'étude</title>
+  <meta name="description" content="Projet d'étude non officiel : la page d'accueil de noviris.com refaite en HTML, CSS et JavaScript natifs, accessible, responsive, en français et en anglais." data-i18n-attr="content:meta.description">
   <!-- Page non officielle : on évite qu'elle soit indexée à côté du vrai site -->
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0b0e1d">
   <link rel="icon" href="img/favicon.svg" type="image/svg+xml">
 
-  <link rel="preload" href="fonts/inter-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-latin-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/inter-latin-italic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Classe "js" posée tout de suite : sans JavaScript, tous les panneaux restent ouverts -->
-  <script>document.documentElement.classList.add('js');</script>
+  <!-- Réglages appliqués avant l'affichage : thème, langue et options d'accessibilité mémorisés -->
+  <script src="js/prefs.js"></script>
+  <script src="js/i18n.js" defer></script>
+  <script src="js/a11y.js" defer></script>
   <script src="js/main.js" defer></script>
 </head>
 <body>
-  <a class="skip-link" href="#metiers">Aller à la section Métiers</a>
+  <a class="skip-link" href="#contenu" data-i18n="skip">Aller au contenu</a>
 
-  <header class="study-banner">
+  <!-- Bandeau obligatoire du sujet -->
+  <aside class="study-banner" aria-label="Avertissement : projet d'étude" data-i18n-attr="aria-label:banner.label">
     <p>
-      <strong>Projet d'étude non officiel – réinterprétation pédagogique</strong>
-      <span>Section « Métiers » de noviris.com refaite par Theo Joly, BUT MMI. Non affilié à noviris.</span>
+      <strong data-i18n="banner.title">Projet d'étude non officiel – réinterprétation pédagogique</strong>
+      <span data-i18n="banner.text">Page d'accueil de noviris.com refaite par Theo Joly, BUT MMI. Non affilié à noviris.</span>
+      <a href="rapport.html" data-i18n="banner.link">Voir ce qui a été amélioré</a>
     </p>
+  </aside>
+
+  <header class="site-header" data-header>
+    <div class="site-header__inner">
+      <a class="brand" href="#accueil" aria-label="noviris, retour en haut de page" data-i18n-attr="aria-label:brand.label">noviris<span class="dot" aria-hidden="true">.</span></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigation principale" data-i18n-attr="aria-label:nav.label" data-nav>
+        <ul class="main-nav__list">
+          <li><a class="main-nav__link" href="#agence" data-i18n="nav.agency">L'agence</a></li>
+          <li class="main-nav__item--mega">
+            <button class="main-nav__link main-nav__trigger" type="button" aria-expanded="false" aria-controls="mega-metiers" data-mega-trigger>
+              <span data-i18n="nav.services">Métiers</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div class="mega" id="mega-metiers" data-mega>
+              <div class="mega__inner">
+                <div class="mega__intro">
+                  <p class="mega__eyebrow" data-i18n="mega.eyebrow">8 expertises</p>
+                  <p class="mega__lead" data-i18n="mega.lead">De la stratégie au déploiement, une seule équipe sur trois territoires.</p>
+                  <a class="mega__all" href="#metiers" data-i18n="mega.all">Voir tous les métiers</a>
+                </div>
+                <ul class="mega__grid">
+                  <li><a href="#strat"><span class="mega__num" aria-hidden="true">01</span><span class="mega__title" data-i18n="m1.name">Stratégie</span><span class="mega__desc" data-i18n="m1.short">Diagnostic, positionnement, plan d'actions</span></a></li>
+                  <li><a href="#marque"><span class="mega__num" aria-hidden="true">02</span><span class="mega__title" data-i18n="m2.name">Marque</span><span class="mega__desc" data-i18n="m2.short">Naming, logo, univers graphique</span></a></li>
+                  <li><a href="#social-media"><span class="mega__num" aria-hidden="true">03</span><span class="mega__title" data-i18n="m3.name">Social Media</span><span class="mega__desc" data-i18n="m3.short">Ligne éditoriale, création, tournages</span></a></li>
+                  <li><a href="#brand-content"><span class="mega__num" aria-hidden="true">04</span><span class="mega__title" data-i18n="m4.name">Brand Content</span><span class="mega__desc" data-i18n="m4.short">Storytelling, influence, formats vidéo</span></a></li>
+                  <li><a href="#campagnes"><span class="mega__num" aria-hidden="true">05</span><span class="mega__title" data-i18n="m5.name">Campagnes</span><span class="mega__desc" data-i18n="m5.short">Google Ads, Meta Ads, pilotage data</span></a></li>
+                  <li><a href="#referencement"><span class="mega__num" aria-hidden="true">06</span><span class="mega__title" data-i18n="m6.name">Référencement</span><span class="mega__desc" data-i18n="m6.short">Audit SEO, SEO local, visibilité IA</span></a></li>
+                  <li><a href="#web"><span class="mega__num" aria-hidden="true">07</span><span class="mega__title" data-i18n="m7.name">Web</span><span class="mega__desc" data-i18n="m7.short">Copywriting, UX, développement</span></a></li>
+                  <li><a href="#ia"><span class="mega__num" aria-hidden="true">08</span><span class="mega__title" data-i18n="m8.name">IA</span><span class="mega__desc" data-i18n="m8.short">Cadrage, agents sur mesure, automatisation</span></a></li>
+                </ul>
+              </div>
+            </div>
+          </li>
+          <li><a class="main-nav__link" href="https://noviris.com/recrutement" data-i18n="nav.jobs">Recrutement</a></li>
+        </ul>
+        <a class="button main-nav__cta" href="https://noviris.com/contact" data-i18n="cta.contact">Contactons-nous</a>
+      </nav>
+
+      <div class="header-tools">
+        <button class="tool-btn" type="button" data-lang-toggle lang="en" aria-label="EN – Switch to English">EN</button>
+        <button class="tool-btn" type="button" data-theme-toggle aria-label="Passer au thème clair">
+          <span class="icon-sun" aria-hidden="true"></span>
+        </button>
+        <a class="button button--small header-tools__cta" href="https://noviris.com/contact" data-i18n="cta.contact">Contactons-nous</a>
+        <button class="burger" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Ouvrir le menu" data-burger>
+          <span class="burger__bars" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
   </header>
 
-  <main>
+  <main id="contenu" tabindex="-1">
+
+    <!-- ===== Accueil ===== -->
+    <section class="hero" id="accueil" aria-labelledby="hero-titre">
+      <div class="hero__glow" aria-hidden="true"></div>
+      <div class="container">
+        <p class="hero__eyebrow" data-i18n-html="hero.eyebrow">L'art de <strong>communiquer</strong></p>
+        <h1 class="hero__title" id="hero-titre" data-i18n-html="hero.title">Il y a 20 ans, nous avons fait <em class="hl-pink">un pari</em>&nbsp;: le digital.</h1>
+        <p class="hero__lead" data-i18n-html="hero.lead">Une conviction forte, à une époque où tout restait à inventer. L'art de communiquer aujourd'hui, c'est de <span class="hl-blue">continuer</span>…</p>
+        <p class="hero__text" data-i18n="hero.text">…à penser comme une agence digitale et agir comme un partenaire global, capable de suivre une idée sur tous les terrains et tous les territoires (Martinique, Guadeloupe, Guyane), sans jamais perdre le fil stratégique (ni l'humour).</p>
+        <div class="hero__actions">
+          <a class="button" href="#metiers" data-i18n="hero.cta1">Découvrir nos métiers</a>
+          <a class="button button--ghost" href="https://noviris.com/contact" data-i18n="cta.contact">Contactons-nous</a>
+        </div>
+        <ul class="stats">
+          <li><strong>20</strong> <span data-i18n="stats.years">ans de digital</span></li>
+          <li><strong>3</strong> <span data-i18n="stats.places">territoires</span></li>
+          <li><strong>8</strong> <span data-i18n="stats.services">expertises</span></li>
+          <li><strong>12</strong> <span data-i18n="stats.team">talents</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ===== Showreel ===== -->
+    <section class="showreel" id="showreel" aria-labelledby="showreel-titre">
+      <div class="container">
+        <h2 class="visually-hidden" id="showreel-titre" data-i18n="showreel.title">Showreel</h2>
+        <a class="showreel__poster" href="https://noviris.com/#show-reel-section">
+          <span class="showreel__shape showreel__shape--1" aria-hidden="true"></span>
+          <span class="showreel__shape showreel__shape--2" aria-hidden="true"></span>
+          <span class="showreel__label" aria-hidden="true">Showreel 2026</span>
+          <span class="showreel__play" aria-hidden="true"></span>
+          <span class="showreel__cta" data-i18n="showreel.cta">Voir la vidéo sur noviris.com</span>
+        </a>
+        <p class="showreel__note" data-i18n="showreel.note">Ici, la vidéo ne se charge qu'au clic : la page reste légère sur mobile.</p>
+      </div>
+    </section>
+
+    <!-- ===== Métiers ===== -->
     <section class="metiers" id="metiers" aria-labelledby="metiers-titre">
-      <div class="metiers__glow" aria-hidden="true"></div>
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow" data-i18n="services.eyebrow">Métiers</p>
+          <h2 class="section-title" id="metiers-titre" data-i18n-html="services.title">Huit métiers, une seule équipe<span class="dot" aria-hidden="true">.</span></h2>
+          <p class="section-intro" data-i18n="services.intro">Ouvrez un métier pour voir ce qu'il couvre concrètement.</p>
+          <button class="pill-btn" type="button" data-toggle-all aria-expanded="false">Tout déplier</button>
+        </header>
 
-      <header class="metiers__head">
-        <p class="metiers__eyebrow">Métiers</p>
-        <h1 class="metiers__title" id="metiers-titre">On fait quoi pour vous<span class="dot" aria-hidden="true">.</span></h1>
-        <p class="metiers__intro">Huit expertises, une seule équipe entre la Guadeloupe, la Martinique et la Guyane. Ouvrez un métier pour voir ce qu'il couvre concrètement.</p>
-        <button class="metiers__all" type="button" data-toggle-all aria-expanded="false">Tout déplier</button>
-      </header>
-
-      <ol class="accordion" data-accordion>
-        <li class="accordion__item" id="strat">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="strat-btn" aria-expanded="true" aria-controls="strat-panel">
-              <span class="accordion__num" aria-hidden="true">01</span>
-              <span class="accordion__label">Strat<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="strat-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Une stratégie bien définie est la clé d'une communication qui fait sens.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Diagnostic</li>
-                  <li>Positionnement</li>
-                  <li>Plan d'actions</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/strategie">Voir le métier Stratégie<span class="arrow" aria-hidden="true"></span></a>
+        <ol class="accordion" data-accordion>
+          <li class="accordion__item" id="strat">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="strat-btn" aria-expanded="true" aria-controls="strat-panel">
+                <span class="accordion__num" aria-hidden="true">01</span>
+                <span class="accordion__label"><span data-i18n="m1.label">Strat</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="strat-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m1.desc">Une stratégie bien définie est la clé d'une communication qui fait sens.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m1.t1">Diagnostic</li>
+                    <li data-i18n="m1.t2">Positionnement</li>
+                    <li data-i18n="m1.t3">Plan d'actions</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/strategie"><span data-i18n="m1.link">Voir le métier Stratégie</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="marque">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="marque-btn" aria-expanded="true" aria-controls="marque-panel">
-              <span class="accordion__num" aria-hidden="true">02</span>
-              <span class="accordion__label">Marque<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="marque-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Une marque forte repose sur une identité claire, singulière et mémorable.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Naming</li>
-                  <li>Logo</li>
-                  <li>Univers graphique</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/marque">Voir le métier Marque<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="marque">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="marque-btn" aria-expanded="true" aria-controls="marque-panel">
+                <span class="accordion__num" aria-hidden="true">02</span>
+                <span class="accordion__label"><span data-i18n="m2.label">Marque</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="marque-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m2.desc">Une marque forte repose sur une identité claire, singulière et mémorable.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m2.t1">Naming</li>
+                    <li data-i18n="m2.t2">Logo</li>
+                    <li data-i18n="m2.t3">Univers graphique</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/marque"><span data-i18n="m2.link">Voir le métier Marque</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="social-media">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="social-media-btn" aria-expanded="true" aria-controls="social-media-panel">
-              <span class="accordion__num" aria-hidden="true">03</span>
-              <span class="accordion__label">Social Media<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="social-media-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Une stratégie social media efficace aligne éditorial, création et performance.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Ligne éditoriale</li>
-                  <li>Création visuelle</li>
-                  <li>Tournages</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/social-media">Voir le métier Social Media<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="social-media">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="social-media-btn" aria-expanded="true" aria-controls="social-media-panel">
+                <span class="accordion__num" aria-hidden="true">03</span>
+                <span class="accordion__label"><span data-i18n="m3.label">Social Media</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="social-media-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m3.desc">Une stratégie social media efficace aligne éditorial, création et performance.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m3.t1">Ligne éditoriale</li>
+                    <li data-i18n="m3.t2">Création visuelle</li>
+                    <li data-i18n="m3.t3">Tournages</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/social-media"><span data-i18n="m3.link">Voir le métier Social Media</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="brand-content">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="brand-content-btn" aria-expanded="true" aria-controls="brand-content-panel">
-              <span class="accordion__num" aria-hidden="true">04</span>
-              <span class="accordion__label">Brand Content<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="brand-content-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Un contenu utile fait exister et installe durablement la marque.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Storytelling</li>
-                  <li>Influence &amp; UGC</li>
-                  <li>Formats vidéo</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/brand-content">Voir le métier Brand Content<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="brand-content">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="brand-content-btn" aria-expanded="true" aria-controls="brand-content-panel">
+                <span class="accordion__num" aria-hidden="true">04</span>
+                <span class="accordion__label"><span data-i18n="m4.label">Brand Content</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="brand-content-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m4.desc">Un contenu utile fait exister et installe durablement la marque.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m4.t1">Storytelling</li>
+                    <li data-i18n="m4.t2">Influence &amp; UGC</li>
+                    <li data-i18n="m4.t3">Formats vidéo</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/brand-content"><span data-i18n="m4.link">Voir le métier Brand Content</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="campagnes">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="campagnes-btn" aria-expanded="true" aria-controls="campagnes-panel">
-              <span class="accordion__num" aria-hidden="true">05</span>
-              <span class="accordion__label">Campagnes<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="campagnes-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Une bonne campagne ne dépense pas plus, elle dépense mieux.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Google Ads</li>
-                  <li>Meta Ads</li>
-                  <li>Pilotage par la data</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/campagne">Voir le métier Campagnes<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="campagnes">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="campagnes-btn" aria-expanded="true" aria-controls="campagnes-panel">
+                <span class="accordion__num" aria-hidden="true">05</span>
+                <span class="accordion__label"><span data-i18n="m5.label">Campagnes</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="campagnes-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m5.desc">Une bonne campagne ne dépense pas plus, elle dépense mieux.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li>Google Ads</li>
+                    <li>Meta Ads</li>
+                    <li data-i18n="m5.t3">Pilotage par la data</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/campagne"><span data-i18n="m5.link">Voir le métier Campagnes</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="referencement">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="referencement-btn" aria-expanded="true" aria-controls="referencement-panel">
-              <span class="accordion__num" aria-hidden="true">06</span>
-              <span class="accordion__label">Référencement<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="referencement-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Être vu c'est bien, être trouvé par les bonnes personnes c'est rentable.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Audit SEO</li>
-                  <li>SEO local</li>
-                  <li>Visibilité dans les IA</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/referencement">Voir le métier Référencement<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="referencement">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="referencement-btn" aria-expanded="true" aria-controls="referencement-panel">
+                <span class="accordion__num" aria-hidden="true">06</span>
+                <span class="accordion__label"><span data-i18n="m6.label">Référencement</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="referencement-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m6.desc">Être vu c'est bien, être trouvé par les bonnes personnes c'est rentable.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m6.t1">Audit SEO</li>
+                    <li data-i18n="m6.t2">SEO local</li>
+                    <li data-i18n="m6.t3">Visibilité dans les IA</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/referencement"><span data-i18n="m6.link">Voir le métier Référencement</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="web">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="web-btn" aria-expanded="true" aria-controls="web-panel">
-              <span class="accordion__num" aria-hidden="true">07</span>
-              <span class="accordion__label">Web<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="web-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Une plateforme web optimale est pensée pour l'usage, la performance et la croissance.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Copywriting</li>
-                  <li>UX &amp; design</li>
-                  <li>Développement</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/web">Voir le métier Web<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="web">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="web-btn" aria-expanded="true" aria-controls="web-panel">
+                <span class="accordion__num" aria-hidden="true">07</span>
+                <span class="accordion__label"><span data-i18n="m7.label">Web</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="web-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m7.desc">Une plateforme web optimale est pensée pour l'usage, la performance et la croissance.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li>Copywriting</li>
+                    <li data-i18n="m7.t2">UX &amp; design</li>
+                    <li data-i18n="m7.t3">Développement</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/web"><span data-i18n="m7.link">Voir le métier Web</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
+          </li>
 
-        <li class="accordion__item" id="ia">
-          <h2 class="accordion__heading">
-            <button class="accordion__trigger" type="button" id="ia-btn" aria-expanded="true" aria-controls="ia-panel">
-              <span class="accordion__num" aria-hidden="true">08</span>
-              <span class="accordion__label">IA<span class="dot" aria-hidden="true">.</span></span>
-              <span class="accordion__icon" aria-hidden="true"></span>
-            </button>
-          </h2>
-          <div class="accordion__panel" id="ia-panel">
-            <div class="accordion__inner">
-              <p class="accordion__desc">Intégrer l'IA est devenu une priorité : de la stratégie au déploiement.</p>
-              <div class="accordion__side">
-                <ul class="accordion__tags" aria-label="Ce que ça couvre">
-                  <li>Cadrage</li>
-                  <li>Agents sur mesure</li>
-                  <li>Automatisation</li>
-                </ul>
-                <a class="accordion__link" href="https://noviris.com/ia">Voir le métier IA<span class="arrow" aria-hidden="true"></span></a>
+          <li class="accordion__item" id="ia">
+            <h3 class="accordion__heading">
+              <button class="accordion__trigger" type="button" id="ia-btn" aria-expanded="true" aria-controls="ia-panel">
+                <span class="accordion__num" aria-hidden="true">08</span>
+                <span class="accordion__label"><span data-i18n="m8.label">IA</span><span class="dot" aria-hidden="true">.</span></span>
+                <span class="accordion__icon" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="accordion__panel" id="ia-panel">
+              <div class="accordion__inner">
+                <p class="accordion__desc" data-i18n="m8.desc">Intégrer l'IA est devenu une priorité : de la stratégie au déploiement.</p>
+                <div class="accordion__side">
+                  <ul class="tags" aria-label="Ce que ça couvre" data-i18n-attr="aria-label:tags.label">
+                    <li data-i18n="m8.t1">Cadrage</li>
+                    <li data-i18n="m8.t2">Agents sur mesure</li>
+                    <li data-i18n="m8.t3">Automatisation</li>
+                  </ul>
+                  <a class="arrow-link" href="https://noviris.com/ia"><span data-i18n="m8.link">Voir le métier IA</span><span class="arrow" aria-hidden="true"></span></a>
+                </div>
               </div>
             </div>
-          </div>
-        </li>
-      </ol>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-      <div class="metiers__cta">
-        <p>Un projet en tête&nbsp;? On en parle.</p>
-        <a class="button" href="https://noviris.com/contact">Contactons-nous</a>
+    <!-- ===== Équipe ===== -->
+    <section class="team" id="agence" aria-labelledby="team-titre">
+      <div class="container">
+        <header class="section-head section-head--row">
+          <div>
+            <p class="eyebrow" data-i18n="team.eyebrow">L'agence</p>
+            <h2 class="section-title" id="team-titre" data-i18n-html="team.title">La team<span class="dot" aria-hidden="true">.</span></h2>
+          </div>
+          <div class="carousel-controls">
+            <button class="round-btn" type="button" data-carousel-prev aria-label="Voir les membres précédents" data-i18n-attr="aria-label:team.prev"><span class="arrow arrow--left" aria-hidden="true"></span></button>
+            <button class="round-btn round-btn--filled" type="button" data-carousel-next aria-label="Voir les membres suivants" data-i18n-attr="aria-label:team.next"><span class="arrow" aria-hidden="true"></span></button>
+          </div>
+        </header>
+      </div>
+
+      <div class="carousel" data-carousel>
+        <ul class="carousel__track" tabindex="0" aria-label="Membres de l'équipe, faire défiler horizontalement" data-i18n-attr="aria-label:team.list" data-carousel-track>
+          <li class="member">
+            <div class="member__avatar member__avatar--1" aria-hidden="true">JM</div>
+            <p class="member__name"><strong>Jean-Christophe</strong> Martinez</p>
+            <p class="member__role" data-i18n="role.ceo">CEO</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--2" aria-hidden="true">EL</div>
+            <p class="member__name"><strong>Eva</strong> Leboucher</p>
+            <p class="member__role" data-i18n="role.dirGp">Directrice noviris Guadeloupe</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--3" aria-hidden="true">GM</div>
+            <p class="member__name"><strong>Gilles</strong> Monthieux</p>
+            <p class="member__role" data-i18n="role.dirMq">Directeur noviris Martinique</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--4" aria-hidden="true">NG</div>
+            <p class="member__name"><strong>Nathalie</strong> Gertrude</p>
+            <p class="member__role" data-i18n="role.daf">Directrice administrative et financière</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--1" aria-hidden="true">SD</div>
+            <p class="member__name"><strong>Samuel</strong> Descieux</p>
+            <p class="member__role" data-i18n="role.prod">Responsable production</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--2" aria-hidden="true">ML</div>
+            <p class="member__name"><strong>Morgane</strong> Loriaud</p>
+            <p class="member__role" data-i18n="role.pmF">Cheffe de projet</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--3" aria-hidden="true">IB</div>
+            <p class="member__name"><strong>Ines</strong> Baudot</p>
+            <p class="member__role" data-i18n="role.pmF">Cheffe de projet</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--4" aria-hidden="true">RP</div>
+            <p class="member__name"><strong>Raïssa</strong> Poulier</p>
+            <p class="member__role" data-i18n="role.pmF">Cheffe de projet</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--1" aria-hidden="true">MM</div>
+            <p class="member__name"><strong>Mitchelle</strong> Malezieu</p>
+            <p class="member__role">Social Media Manager</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--2" aria-hidden="true">MF</div>
+            <p class="member__name"><strong>Matthieu</strong> Fabius</p>
+            <p class="member__role">Social Media Manager</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--3" aria-hidden="true">NB</div>
+            <p class="member__name"><strong>Naïma</strong> Briscan</p>
+            <p class="member__role">Social Media Manager</p>
+          </li>
+          <li class="member">
+            <div class="member__avatar member__avatar--4" aria-hidden="true">MN</div>
+            <p class="member__name"><strong>Meddy</strong> Nouvier</p>
+            <p class="member__role">UI Designer</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="container">
+        <p class="team__tagline" data-i18n-html="team.tagline"><span class="hl-blue">noviris</span>, c'est une team affûtée, engagée et jamais à court d'idées.</p>
+      </div>
+    </section>
+
+    <!-- ===== Clients ===== -->
+    <section class="clients" id="clients" aria-labelledby="clients-titre">
+      <h2 class="visually-hidden" id="clients-titre" data-i18n="clients.title">Ils nous font confiance</h2>
+
+      <div class="stripes" data-marquee>
+        <div class="stripe stripe--light" aria-hidden="true">
+          <div class="stripe__track">
+            <span data-i18n="clients.stripe1">Ils ont misé sur nous !</span><span data-i18n="clients.stripe1">Ils ont misé sur nous !</span><span data-i18n="clients.stripe1">Ils ont misé sur nous !</span><span data-i18n="clients.stripe1">Ils ont misé sur nous !</span>
+          </div>
+        </div>
+        <div class="stripe stripe--blue" aria-hidden="true">
+          <div class="stripe__track stripe__track--reverse">
+            <span data-i18n="clients.stripe2">Ils ont fait le bon choix !</span><span data-i18n="clients.stripe2">Ils ont fait le bon choix !</span><span data-i18n="clients.stripe2">Ils ont fait le bon choix !</span><span data-i18n="clients.stripe2">Ils ont fait le bon choix !</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <button class="pill-btn pill-btn--small" type="button" data-marquee-toggle aria-pressed="false">Mettre l'animation en pause</button>
+        <ul class="clients__list">
+          <li>Canal+</li><li>Mercedes</li><li>E.Leclerc</li><li>SGDM</li><li>MA</li><li>Clément</li>
+          <li>GBH</li><li>Bologne</li><li>Audi</li><li>CTM Deher</li><li>Caroll</li><li>Genipa</li>
+          <li>Les Abymes</li><li>Caribois</li><li>Banga</li><li>Renault</li><li>Bamitel</li><li>Guyane Auto</li>
+        </ul>
+        <p class="clients__more" data-i18n="clients.more">… et bien d'autres marques des Antilles et de Guyane.</p>
+      </div>
+    </section>
+
+    <!-- ===== Contact ===== -->
+    <section class="contact" id="contact" aria-labelledby="contact-titre">
+      <div class="container contact__inner">
+        <h2 class="contact__title" id="contact-titre">
+          <span class="contact__line" data-i18n-html="contact.line1">On fait quoi pour <span class="hl-mint">vous</span>&nbsp;?</span>
+          <span class="contact__bubble" aria-hidden="true"></span>
+          <span class="contact__line" data-i18n-html="contact.line2">On s'en <span class="hl-grad">parle</span>&nbsp;!</span>
+        </h2>
+        <div class="contact__actions">
+          <a class="button" href="https://wa.me/message/5ICAAOGYKG5EJ1" data-i18n="contact.whatsapp">Écrire sur WhatsApp</a>
+          <a class="button button--ghost" href="https://noviris.com/contact" data-i18n="contact.form">Formulaire de contact</a>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
-    <p>Réalisé par Theo Joly, BUT MMI 2 – IUT de la Guadeloupe. HTML, CSS et JavaScript natifs, sans framework.</p>
-    <ul>
-      <li><a href="https://github.com/theojovx-cmyk/noviris-metiers">Code source sur GitHub</a></li>
-      <li><a href="https://theo-jolyportfolio.netlify.app/">Portfolio</a></li>
-    </ul>
-    <p class="site-footer__small">Aucun logo ni visuel de noviris n'est utilisé. Police Inter (licence SIL OFL), hébergée avec le site.</p>
+    <div class="container">
+      <div class="footer__grid">
+        <div class="agency">
+          <h2 class="agency__name">noviris Guadeloupe</h2>
+          <address>
+            <p>22 lotissement Cité Fleuries<br>ZAC Moudong<br>97122 Baie-Mahault</p>
+            <p><a href="tel:+590590921487">+590&nbsp;590&nbsp;92&nbsp;14&nbsp;87</a><br><a href="mailto:eva@noviris.com">eva@noviris.com</a></p>
+          </address>
+        </div>
+        <div class="agency">
+          <h2 class="agency__name">noviris Martinique</h2>
+          <address>
+            <p>Acajou Sud<br>Immeuble Objectif 3000<br>97232 Le Lamentin</p>
+            <p><a href="tel:+596696435657">+596&nbsp;696&nbsp;43&nbsp;56&nbsp;57</a><br><a href="mailto:gm@noviris.com">gm@noviris.com</a></p>
+          </address>
+        </div>
+        <div class="footer__links">
+          <h2 class="agency__name" data-i18n="footer.follow">Suivre noviris</h2>
+          <ul>
+            <li><a href="https://www.facebook.com/noviris">Facebook</a></li>
+            <li><a href="https://www.instagram.com/noviris/">Instagram</a></li>
+            <li><a href="https://fr.linkedin.com/company/noviris">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <ul class="footer__legal">
+          <li><a href="https://noviris.com/mentions-legales" data-i18n="footer.legal">Mentions légales</a></li>
+          <li><a href="https://noviris.com/politique-de-confidentialite" data-i18n="footer.privacy">Politique de confidentialité</a></li>
+          <li><a href="https://noviris.com" data-i18n="footer.official">Site officiel</a></li>
+        </ul>
+        <p class="footer__study" data-i18n-html="footer.study">Projet d'étude de <a href="https://theo-jolyportfolio.netlify.app/">Theo Joly</a>, BUT MMI 2 – IUT de la Guadeloupe. HTML, CSS et JavaScript natifs. <a href="https://github.com/theojovx-cmyk/noviris-metiers">Code source</a> · <a href="rapport.html">Rapport d'amélioration</a></p>
+      </div>
+    </div>
   </footer>
+
+  <!-- ===== Options d'accessibilité ===== -->
+  <div class="a11y" data-a11y>
+    <button class="a11y__toggle" type="button" aria-expanded="false" aria-controls="a11y-panel" data-a11y-toggle>
+      <svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="10.8" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="12" cy="6.7" r="1.75" fill="currentColor"/>
+        <path d="M6.4 9.3 12 10.5l5.6-1.2M12 10.5v4m0 0-2.5 4.6M12 14.5l2.5 4.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="visually-hidden" data-i18n="a11y.open">Options d'accessibilité</span>
+    </button>
+
+    <div class="a11y__panel" id="a11y-panel" role="dialog" aria-labelledby="a11y-titre" data-a11y-panel hidden>
+      <div class="a11y__head">
+        <h2 class="a11y__title" id="a11y-titre" data-i18n="a11y.title">Accessibilité</h2>
+        <button class="a11y__close" type="button" data-a11y-close aria-label="Fermer les options" data-i18n-attr="aria-label:a11y.close"></button>
+      </div>
+
+      <div class="a11y__group" role="group" aria-labelledby="a11y-size">
+        <p class="a11y__label" id="a11y-size" data-i18n="a11y.size">Taille du texte</p>
+        <div class="segmented">
+          <button type="button" data-a11y-size="0" aria-pressed="true" aria-label="Taille normale" data-i18n-attr="aria-label:a11y.size0">A</button>
+          <button type="button" data-a11y-size="1" aria-pressed="false" aria-label="Texte plus grand" data-i18n-attr="aria-label:a11y.size1">A+</button>
+          <button type="button" data-a11y-size="2" aria-pressed="false" aria-label="Texte très grand" data-i18n-attr="aria-label:a11y.size2">A++</button>
+        </div>
+      </div>
+
+      <ul class="a11y__options">
+        <li><button class="a11y__opt" type="button" data-a11y-opt="contrast" aria-pressed="false"><span data-i18n="a11y.contrast">Contraste renforcé</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="font" aria-pressed="false"><span data-i18n="a11y.font">Police très lisible</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="spacing" aria-pressed="false"><span data-i18n="a11y.spacing">Texte plus espacé</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="links" aria-pressed="false"><span data-i18n="a11y.links">Souligner les liens</span><span class="switch" aria-hidden="true"></span></button></li>
+        <li><button class="a11y__opt" type="button" data-a11y-opt="motion" aria-pressed="false"><span data-i18n="a11y.motion">Arrêter les animations</span><span class="switch" aria-hidden="true"></span></button></li>
+      </ul>
+
+      <button class="a11y__reset" type="button" data-a11y-reset data-i18n="a11y.reset">Tout réinitialiser</button>
+      <p class="a11y__note" data-i18n="a11y.note">La page reste accessible sans ces réglages. Ils servent au confort de lecture et sont gardés pour votre prochaine visite.</p>
+    </div>
+  </div>
 </body>
 </html>
