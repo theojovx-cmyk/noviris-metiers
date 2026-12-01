@@ -5,6 +5,7 @@
    3. Accordéon des métiers (modèle WAI-ARIA "Accordion")
    4. Carrousel de l'équipe
    5. Bandeaux qui défilent (avec bouton pause)
+   6. Apparition des blocs au défilement
    ========================================================================== */
 
 const root = document.documentElement;
@@ -283,4 +284,36 @@ function smooth() {
 
   i18n.onChange(() => setPaused(stripes.classList.contains('is-paused')));
   setPaused(reducedMotion.matches || root.classList.contains('a11y-motion'));
+})();
+
+/* ---------- 6. Apparition au défilement ---------- */
+(function reveal() {
+  if (!('IntersectionObserver' in window)) return;
+  const groups = [
+    '.stats li', '.showreel__poster', '.section-head', '.accordion__item',
+    '.member', '.team__tagline', '.clients__list', '.contact__title', '.contact__actions', '.footer__grid > *'
+  ];
+  const targets = [];
+  groups.forEach((selector) => {
+    document.querySelectorAll(selector).forEach((el, index) => {
+      el.setAttribute('data-reveal', '');
+      el.style.setProperty('--i', String(index % 6));
+      targets.push(el);
+    });
+  });
+
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    });
+  }, { rootMargin: '0px 0px -8% 0px' });
+
+  targets.forEach((el) => observer.observe(el));
+
+  // Un lien vers un métier (#web) doit afficher le bloc tout de suite
+  window.addEventListener('hashchange', () => {
+    document.querySelectorAll('[data-reveal]').forEach((el) => el.classList.add('is-visible'));
+  });
 })();

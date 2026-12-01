@@ -2161,3 +2161,76 @@ html.a11y-motion [data-marquee-toggle] {
     -webkit-text-stroke: 0;
   }
 }
+
+
+/* ==========================================================================
+   19. Mouvement (comme sur le site d'origine)
+   Uniquement si l'appareil ne demande pas moins d'animations
+   et si l'option "Arrêter les animations" n'est pas activée.
+   ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  /* Lueur de l'accueil qui respire */
+  html:not(.a11y-motion) .hero__glow {
+    animation: glow-drift 14s ease-in-out infinite alternate;
+  }
+
+  /* Showreel vivant : dégradé qui se déplace, formes qui flottent, play qui pulse */
+  html:not(.a11y-motion) .showreel__poster {
+    background-size: 160% 160%, 160% 160%, 100% 100%;
+    animation: poster-pan 12s ease-in-out infinite alternate;
+  }
+
+  html:not(.a11y-motion) .showreel__shape--1 {
+    animation: float-a 16s ease-in-out infinite alternate;
+  }
+
+  html:not(.a11y-motion) .showreel__shape--2 {
+    animation: float-b 11s ease-in-out infinite alternate;
+  }
+
+  html:not(.a11y-motion) .showreel__play {
+    animation: pulse 2.4s ease-out infinite;
+  }
+
+  /* Apparition au défilement : le contenu reste visible sans JavaScript */
+  html.js:not(.a11y-motion) [data-reveal] {
+    opacity: 0;
+    transform: translateY(2.5rem);
+    transition: opacity 0.8s var(--ease), transform 0.8s var(--ease);
+    transition-delay: calc(var(--i, 0) * 80ms);
+  }
+
+  html.js:not(.a11y-motion) [data-reveal].is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.showreel__poster::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: repeating-linear-gradient(115deg, transparent 0 3rem, rgba(255, 255, 255, 0.035) 3rem 3.1rem);
+}
+
+@keyframes glow-drift {
+  to { transform: translate(-6rem, 4rem) scale(1.15); }
+}
+
+@keyframes poster-pan {
+  to { background-position: 100% 100%, 0% 0%, 0 0; }
+}
+
+@keyframes float-a {
+  to { transform: translate(12%, -18%) rotate(25deg); }
+}
+
+@keyframes float-b {
+  to { transform: translate(-20%, 25%) scale(1.2); }
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.55); }
+  100% { box-shadow: 0 0 0 1.75rem rgba(255, 255, 255, 0); }
+}
